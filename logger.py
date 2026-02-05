@@ -1,7 +1,7 @@
 import inspect
 import json
 import math
-from datetime import datetime
+from datetime import datetime, timedelta
 
 __all__ = ["log_state", "log_event"]
 
@@ -12,7 +12,7 @@ _SPRITE_SAMPLE_LIMIT = 10  # Maximum number of sprites to log per group
 _frame_count = 0
 _state_log_initialized = False
 _event_log_initialized = False
-_start_time = datetime.now()
+_start_time = datetime.now() - timedelta(seconds=1)
 
 
 def log_state():
@@ -24,6 +24,7 @@ def log_state():
 
     # Take a snapshot approx. once per second
     _frame_count += 1
+    
     if _frame_count % _FPS != 0:
         return
 
